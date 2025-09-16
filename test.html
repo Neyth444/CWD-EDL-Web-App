@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Test PDF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div id="pdf-zone" style="padding:20px; border:1px solid black;">
+    <h1>Hello PDF</h1>
+    <p>Ceci est un test.</p>
+  </div>
+
+  <button onclick="genererPDF()">Télécharger PDF</button>
+
+  <script>
+    function genererPDF() {
+      const element = document.getElementById("pdf-zone");
+      const opt = {
+        margin: 10,
+        filename: 'test.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+  </script>
+</body>
+</html>
