@@ -195,24 +195,24 @@ function initElementsUI() {
 // viewBox par défault (1000x500).
 //  
 const LEFT_POINTS = [
-  [1,290],[90,250],[200,290],[340,400],[330,210],[580,160],[240,400],
-  [590,380],[610,50],[890,240],
-  [830,380],[990,230],[1150,300]
+  [1,290],[90,250],[200,290],[340,380],[330,210],[580,210],[650,210],[650,370],[240,400],
+  [570,370],[810,350],[865,210],[610,50],[930,240],
+  [830,400],[1050,230],[1150,250]
 ];
 // avant : 2 points (ex: pare-chocs/zone centrale). Tu peux en ajouter si tu veux.
-const FRONT_POINTS = [ [300,275],[700,275] ];
+const FRONT_POINTS = [ [300,375],[700,375] ];
 
 // toit : grille de points longs (10 points ici). Idée : repérer rayures/bosses sur le toit.
 const ROOF_POINTS  = [
-  [260,1],[260,360],[260,780],[270,1200],[260,1700],
-  [720,1],[729,360],[720,780],[730,1200],[720,1700]
+  [260,1],[260,360],[290,780],[290,1350],[260,1700],
+  [720,1],[729,360],[687,780],[690,1350],[720,1700]
 ];
 
 // arrière : 4 points (pare-chocs/coins/feux)
-const REAR_POINTS  = [ [430,240],[600,240],[250,380],[770 ,380] ];
+const REAR_POINTS  = [ [370,240],[645,240],[300,290],[720,290],[250,380],[770 ,380] ];
 
 // côté droit = miroir du côté gauche par rapport à 1000 (largeur du viewBox)
-const RIGHT_POINTS = LEFT_POINTS.map(([x,y]) => [1000 - x, y]);
+const RIGHT_POINTS = LEFT_POINTS.map(([x,y]) => [980 - x, y]);
 
 function allPointNames() {
   // génère des libellés "Côté gauche - P01", etc., pour tout mapper proprement
@@ -506,7 +506,7 @@ async function _genererPDF() {
 
   /* --- DÉTAILS PAR ÉLÉMENT (4 zones) --- */
   if (elementsData.size > 0) {
-    doc.addPage(); addHeader(doc, 'Détails par élément', logo); y = 28;
+    doc.addPage(); addHeader(doc, 'Rapport PTG', logo); y = 28;
     y = addSectionTitle(doc, 'Détails par élément', y);
 
     //  transforme la Map en lignes pour le tableau (Nom + 4 zones)
