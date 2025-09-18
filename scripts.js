@@ -204,8 +204,8 @@ const FRONT_POINTS = [ [300,375],[700,375] ];
 
 // toit : grille de points longs (10 points ici). Idée : repérer rayures/bosses sur le toit.
 const ROOF_POINTS  = [
-  [260,1],[260,360],[290,780],[290,1350],[260,1700],
-  [720,1],[729,360],[687,780],[690,1350],[720,1700]
+  [165,45],[145,410],[290,780],[290,1350],[260,1800],
+  [810,45],[835,410],[687,780],[690,1350],[720,1800]
 ];
 
 // arrière : 4 points (pare-chocs/coins/feux)
